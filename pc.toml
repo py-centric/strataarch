@@ -1,0 +1,26 @@
+# PyCentric Workspace Configuration (ADR-L0-CLI-01)
+schema_version = "1.0.0"
+
+[project]
+name = "strataarch"
+version = "0.1.0"
+layer = "L2"
+engagement_tier = "internal"
+license_posture = "osi-strong-copyleft"
+license = "AGPL-3.0-only"
+visibility = "public"
+allow_forking = true
+kind = "product"
+description = "Interactive 2D/3D Cloud & System Architecture Workbench with Python Diagrams, Graphviz DOT, ArchifyIR v2 export, Step Functions & cloud quota canvas warnings, and Tauri v2 desktop wrapper."
+
+[surfaces.ui]
+status = "active"
+target = "react19-vite-tailwind"
+
+[surfaces.desktop]
+status = "active"
+target = "tauri-v2"
+
+[ai]
+free_models_allowed = true
+model_policy_note = "FOSS (AGPL-3.0-only); external free models allowed"

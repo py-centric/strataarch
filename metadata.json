@@ -1,0 +1,6 @@
+{
+  "name": "StrataArch - Cloud & System Architecture Workbench",
+  "description": "Interactive 2D/3D cloud, hybrid, and on-premises system design workbench with Python Diagrams & Graphviz code sync, Archify repo documentation, performance bottleneck modelling, CLI, and MCP agent.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
