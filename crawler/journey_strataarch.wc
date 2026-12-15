@@ -1,0 +1,8 @@
+# StrataArch Customer Journey Regression Script
+# Validate: webcrawler run crawler/journey_strataarch.wc --dry-run
+
+goto "http://127.0.0.1:8114/"
+wait for_selector "header", 10000
+verify "header" exists
+extract "h1, h2" as arch_headings
+print "StrataArch journey check completed"

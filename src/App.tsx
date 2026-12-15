@@ -270,6 +270,9 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', resolvedThemeSchedule.darkMode);
+    document
+      .querySelector('meta[name="color-scheme"]')
+      ?.setAttribute('content', resolvedThemeSchedule.darkMode ? 'dark' : 'light');
   }, [resolvedThemeSchedule.darkMode]);
 
   useEffect(() => {
@@ -1132,7 +1135,7 @@ export default function App() {
   return (
     <div className="flex flex-col h-screen w-screen overflow-hidden bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
       {/* Strict 3-Zone Top Bar Contract */}
-      <header className="flex items-center justify-between gap-8 px-6 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0">
+      <header className="flex items-center justify-between gap-2 sm:gap-6 px-3 sm:px-6 py-2.5 sm:py-3.5 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0 min-w-0">
         {/* Zone 1: Single text element wordmark */}
         <a
           href="#studio"
@@ -1140,7 +1143,7 @@ export default function App() {
             e.preventDefault();
             setActiveSection('studio');
           }}
-          className="text-lg font-bold tracking-tight font-display text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0"
+          className="text-base sm:text-lg font-bold tracking-tight font-display text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0"
         >
           StrataArch
         </a>
@@ -1170,29 +1173,32 @@ export default function App() {
         </nav>
 
         {/* Zone 3: Global Blueprint Search + Primary Action */}
-        <div className="flex items-center gap-3 shrink-0">
-          <GlobalSearchBar
-            blueprint={blueprint}
-            perfReport={perfReport}
-            complianceReport={complianceReport}
-            costSummary={costSummary}
-            selectedNodeId={selectedNodeId}
-            onSelectMatch={(match: GlobalSearchMatch) => {
-              setSelectedNodeId(match.node.id);
-              setActiveSection('studio');
-              setCanvasExpanded(false);
-              setRightPanelTab('inspector');
-              notify(
-                `Located ${match.node.name} (${match.node.provider.toUpperCase()} · ${match.node.region})`,
-              );
-            }}
-          />
+        <div className="flex items-center gap-1.5 sm:gap-3 min-w-0 shrink">
+          <div className="min-w-0 max-w-[140px] sm:max-w-none">
+            <GlobalSearchBar
+              blueprint={blueprint}
+              perfReport={perfReport}
+              complianceReport={complianceReport}
+              costSummary={costSummary}
+              selectedNodeId={selectedNodeId}
+              onSelectMatch={(match: GlobalSearchMatch) => {
+                setSelectedNodeId(match.node.id);
+                setActiveSection('studio');
+                setCanvasExpanded(false);
+                setRightPanelTab('inspector');
+                notify(
+                  `Located ${match.node.name} (${match.node.provider.toUpperCase()} · ${match.node.region})`,
+                );
+              }}
+            />
+          </div>
           <button
             type="button"
             onClick={() => setExportModalOpen(true)}
-            className="px-4 py-2 text-xs font-medium text-white bg-sky-600 hover:bg-sky-500 rounded-lg transition-colors whitespace-nowrap shrink-0"
+            className="px-2.5 sm:px-4 py-1.5 sm:py-2 text-xs font-medium text-white bg-sky-600 hover:bg-sky-500 rounded-lg transition-colors whitespace-nowrap shrink-0"
           >
-            Export Blueprint
+            <span className="sm:hidden">Export</span>
+            <span className="hidden sm:inline">Export Blueprint</span>
           </button>
         </div>
       </header>

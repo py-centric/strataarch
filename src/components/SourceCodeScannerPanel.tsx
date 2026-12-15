@@ -342,6 +342,7 @@ pub async fn run_matcher(_db: PgPool) -> Router {
                   value={newFilePath}
                   onChange={(e) => setNewFilePath(e.target.value)}
                   onKeyDown={(e) => {
+                    if (e.nativeEvent.isComposing || e.keyCode === 229) return;
                     if (e.key === 'Enter') {
                       e.preventDefault();
                       handleAddSourceFile();
