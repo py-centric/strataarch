@@ -96,7 +96,7 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
   };
 
   return (
-    <div ref={containerRef} className="relative w-52 lg:w-60 xl:w-64 shrink-0">
+    <div ref={containerRef} className="relative w-32 sm:w-52 lg:w-60 xl:w-64 min-w-0 shrink">
       <div className="relative flex items-center">
         <Search
           aria-hidden="true"
